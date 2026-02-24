@@ -1,0 +1,107 @@
+﻿@model CRUD_OPP.Models.UserReg
+
+@{
+    ViewData["Title"] = "User Registration";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">User Registration</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Registration" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label fw-semibold"></label>
+                            <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MailId" class="form-label fw-semibold"></label>
+                            <input asp-for="MailId" class="form-control" placeholder="Enter your emailid" />
+                            <span asp-validation-for="MailId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold"></label>
+                            <input asp-for="Password" class="form-control" placeholder="Enter your Password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MobileNo" class="form-label fw-semibold"></label>
+                            <input asp-for="MobileNo" class="form-control" placeholder="Enter mobile number" />
+                            <span asp-validation-for="MobileNo" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DOB" class="form-label fw-semibold"></label>
+                            <input asp-for="DOB" type="date" class="form-control" />
+                            <span asp-validation-for="DOB" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Gender</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           asp-for="Gender"
+                                           value="true" />
+                                    <label class="form-check-label">Male</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           asp-for="Gender"
+                                           value="false" />
+                                    <label class="form-check-label">Female</label>
+                                </div>
+                            </div>
+                            <span asp-validation-for="Gender" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Register
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="text-decoration-none">
+                                ← Back to Home  /
+                            </a>
+                            <span>Already Have An Account</span>
+                            <a asp-controller="User"
+                               asp-action="Login"
+                               class="text-decoration-none">
+                                <h6>Login</h6>
+                            </a>
+                        </div>
+                        <div class="text-center mt-3">
+                            
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
