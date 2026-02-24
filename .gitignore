@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build folders
+bin/
+obj/
+
+# .NET
+*.dbmdl
+*.jfm
+*.pdb
+
+# OS files
+Thumbs.db
+.DS_Store
